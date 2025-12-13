@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silver Purity Calculator (Specific Gravity)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <h1>Silver Purity Calculator</h1>
+        <p>Estimate the purity (fineness) of your silver jewelry assuming a Silver-Copper alloy.</p>
+        
+        <div class="input-group">
+            <label for="weightAir">Weight in Air (grams):</label>
+            <input type="number" id="weightAir" step="0.01" placeholder="e.g., 19.7" required>
+        </div>
+        
+        <div class="input-group">
+            <label for="weightWater">Weight in Water (grams):</label>
+            <input type="number" id="weightWater" step="0.01" placeholder="e.g., 17.0" required>
+        </div>
+
+        <button onclick="calculatePurity()">Calculate Purity</button>
+
+        <div class="result-box">
+            <h2>Results:</h2>
+            <p>Specific Gravity ($SG$): <span id="sgResult">--</span></p>
+            <p>Estimated Purity (Fineness): <span id="purityResult">--</span></p>
+            <p id="alertMessage" class="alert"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
