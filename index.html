@@ -1,32 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Silver Purity Calculator (Specific Gravity)</title>
+    <title>Nagina Jewellers - गोल्ड/सिल्वर शुद्धता कैलकुलेटर</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <header class="shop-header">
+        <h1>✨ NAGINA JEWELLERS ✨</h1>
+        <p class="shop-address">📍 Lahartara, Varanasi</p>
+    </header>
+
     <div class="calculator-container">
-        <h1>Silver Purity Calculator</h1>
-        <p>Estimate the purity (fineness) of your silver jewelry assuming a Silver-Copper alloy.</p>
+        <h1 id="calculator-type-title">चाँदी की शुद्धता (Silver Purity)</h1>
+        <p>Silver/Gold-Copper मिश्र धातु मानकर अपने आभूषणों की शुद्धता का अनुमान लगाएँ।</p>
         
-        <div class="input-group">
-            <label for="weightAir">Weight in Air (grams):</label>
-            <input type="number" id="weightAir" step="0.01" placeholder="e.g., 19.7" required>
-        </div>
-        
-        <div class="input-group">
-            <label for="weightWater">Weight in Water (grams):</label>
-            <input type="number" id="weightWater" step="0.01" placeholder="e.g., 17.0" required>
+        <div class="selector-switch">
+            <button id="silver-selector-btn" class="active" onclick="showCalculator('silver')">🥈 Silver Calculator</button>
+            <button id="gold-selector-btn" onclick="showCalculator('gold')">🥇 Gold Calculator</button>
         </div>
 
-        <button onclick="calculatePurity()">Calculate Purity</button>
+        <div class="input-group">
+            <label for="weightAir">हवा में वजन (ग्राम):</label>
+            <input type="number" id="weightAir" step="0.01" placeholder="जैसे, 19.7" required>
+        </div>
+        
+        <div class="input-group">
+            <label for="weightWater">पानी में वजन (ग्राम):</label>
+            <input type="number" id="weightWater" step="0.01" placeholder="जैसे, 17.0" required>
+        </div>
+        
+        <button id="silver-calc-button" onclick="calculateSilverPurity()">चाँदी की शुद्धता की गणना करें</button>
+        <button id="gold-calc-button" class="hidden" onclick="calculateGoldPurity()">सोने की शुद्धता की गणना करें</button>
 
         <div class="result-box">
-            <h2>Results:</h2>
-            <p>Specific Gravity ($SG$): <span id="sgResult">--</span></p>
-            <p>Estimated Purity (Fineness): <span id="purityResult">--</span></p>
+            <h2>परिणाम:</h2>
+            <p>विशिष्ट गुरुत्व (SG): <span id="sgResult">--</span></p>
+            <p>अनुमानित शुद्धता (Fineness): <span id="purityResult">--</span></p>
             <p id="alertMessage" class="alert"></p>
         </div>
     </div>
